@@ -338,7 +338,8 @@ def make_fig1():
     draw_arrow((5.54, 5.47), (5.82, 5.47), color=C_NAVY, lw=1.6)
     draw_arrow(
         (7.64, 5.47), (8.76, 5.47), color=C_NAVY, lw=1.6,
-        label="v1 = 1\nρ̂_FP = 0.341", label_pos=(8.20, 5.10), label_color=C_RED
+        label=r"$v_1 = 1$" + "\n" + r"$\hat{\rho}_{\mathrm{FP}} = 0.341$",
+        label_pos=(8.20, 5.08), label_color=C_RED
     )
     draw_arrow((6.73, 4.78), (6.73, 4.41), color=C_TEAL, lw=1.4)
     draw_arrow((10.56, 4.13), (10.95, 4.35), color=C_TEAL, lw=1.4)
