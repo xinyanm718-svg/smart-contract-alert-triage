@@ -28,6 +28,11 @@
   columns=fullflexible
 }
 
+% Restore standard LaTeX table float to avoid sn-jnl's internal threeparttable + \resizebox conflict
+\let\table\tableorg
+\let\endtable\endtableorg
+\hypersetup{bookmarksdepth=2}
+
 \raggedbottom
 
 \begin{document}
@@ -248,7 +253,7 @@ Anchoring Eq.~\eqref{eq:homo} at exact $k=1$ marginals predicts $k=3\ldots 5$ wi
   \label{fig:cascade}
 \end{figure}
 
-\subsection{RQ2: AST Slicing Across 7 Models and LOC $\times$ CC Decoupling}\label{sec:rq2}
+\subsection{RQ2: AST Slicing Across 7 Models and LOC \texorpdfstring{$\times$}{x} CC Decoupling}\label{sec:rq2}
 
 Table~\ref{tab:slicing} and Figure~\ref{fig:slicing} compare full-contract versus our AST-guided slice prompts across all 7 models on $D_{\mathrm{cal}}$ ($n=1{,}843$: 948 low-CC, 895 high-CC). On high-CC alerts, AST slicing reduces prompt tokens by $78.3\%$--$80.6\%$ and delivers statistically significant $F_1$ gains on \textbf{5 of 7 models} after contract-clustered monotonic step-down Holm--Bonferroni correction ($B=5{,}000$, all five at the resolution floor Holm-$p < 0.0014$): \texttt{DeepSeek-V3} ($+17.31$ pp), \texttt{GPT-OSS-20B} ($+17.11$ pp), \texttt{Qwen-Plus} ($+12.54$ pp), \texttt{GLM-4-Flash} ($+9.75$ pp), and \texttt{Mistral-5-Nano} ($+6.47$ pp). \texttt{Llama-4-Scout} ($+3.14$ pp, Holm-$p = 0.3640$) and \texttt{Llama-3.2-3B} ($+0.60$ pp, Holm-$p = 0.8108$) exhibit non-significant high-CC gains while achieving large significant gains on low-CC alerts under the same contract-clustered bootstrap ($B=5{,}000$, floor $p=0.0002$): $+7.48$ pp and $+14.08$ pp (both raw $p=0.0002$, Holm-$p < 0.0014$). Low-CC dips on \texttt{DeepSeek-V3} ($-3.13$ pp, raw $p=0.2088$, Holm-$p=0.4176$) and \texttt{GPT-OSS-20B} ($-2.39$ pp, raw $p=0.3128$, Holm-$p=0.4176$) are not statistically significant. On the 176-alert stratified \texttt{Grok-4.3} flagship check, AST slicing reaches $F_1 = 0.5487$ ($+17.83$ pp over the matched 176-alert union baseline $0.3704$, 40 TP).
 
