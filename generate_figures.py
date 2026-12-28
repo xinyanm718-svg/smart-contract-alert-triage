@@ -936,8 +936,8 @@ def make_fig6():
     ax.set_title(r"(a) Per-Category $\Delta F_1$ on $D_{\mathrm{cal}}$", pad=8)
     ax.legend(loc="lower left", fontsize=7.6, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
 
-    # Panel (b): All 6 models on time_manipulation (n=308) showing model-specific split
-    tm_models = ["DeepSeek-V3", "GPT-OSS-20B", "Qwen-Plus", "GLM-4-Flash", "Mistral-5*", "Llama-4*"]
+    # Panel (b): All 6 models on time_manipulation (n=308) showing checkpoint/model-specific split
+    tm_models = ["DeepSeek-V3\n(direct API)", "GPT-OSS-20B", "Qwen-Plus", "GLM-4-Flash", "Mistral-5*", "Llama-4*"]
     tm_deltas = np.array([-24.24, -16.85, -5.74, 2.88, 5.20, 17.61])
     tm_flips = ["53 TP→FN", "58 TP→FN", "27 TP→FN", "0 TP→FN", "3 TP→FN", "5 TP→FN\n(92 FP→TN)"]
     tm_cols = [C_RED, "#E74C3C", C_ORANGE, C_SLATE, C_TEAL, C_BLUE]
@@ -963,20 +963,21 @@ def make_fig6():
 
     ax2.set_yticks(y2)
     ax2.set_yticklabels(tm_models, fontsize=8.3, fontweight="bold")
-    ax2.set_xlim(-38.5, 45.5)
+    ax2.set_xlim(-38.5, 54.0)
     ax2.set_xlabel(r"time_manipulation $\Delta F_1$ (pp, $n=308$)")
     ax2.set_title("(b) 6-Model Split on time_manipulation", pad=8)
 
-    # Mechanism callout box cleanly in open right whitespace (zero overlap)
+    # Mechanism callout box cleanly in open right whitespace (x > 13, zero overlap with flip labels)
     ax2.text(
-        44.2, 0.15,
+        52.6, -0.32,
         "Root-Cause Audit (n=308):\n"
         "• Fallback: 0.97% (3/308)\n"
         "• Ext. writes: 91.0% (272/299)\n"
         "• >20 lines away: 62.9%\n"
+        "• OR DeepSeek: +16.7 pp\n"
         "*Pareto cascade models",
-        fontsize=6.9, ha="right", va="bottom", color="#1C2833",
-        bbox=dict(boxstyle="round,pad=0.28", fc="#FDFEFE", ec="#ABB2B9", lw=0.8)
+        fontsize=6.6, ha="right", va="bottom", color="#1C2833",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#FDFEFE", ec="#ABB2B9", lw=0.8)
     )
 
     fig.suptitle(
