@@ -2,11 +2,11 @@
 
 **Authors:** Deguang Wang, Xinyan Ma\* (`max1nyan@163.com`)  
 **Affiliation:** School of Software, Dalian Jiaotong University, Dalian, 116028, Liaoning, China  
-**Target Venue:** *Empirical Software Engineering* (EMSE, Springer Nature — Traditional Subscription / Non-OA)
+**Target Venue:** *Journal of Systems and Software* (JSS, Elsevier — Traditional Subscription / Non-OA)
 
 ## Overview
 
-This repository hosts the revised Springer Nature (`sn-jnl`) LaTeX manuscript, modernized bibliography, reproducible publication-quality figure pipeline, and full empirical verification artifacts for our large-scale study (**126,027 logged LLM verdicts**: 123,131 primary + 2,896 targeted ablations across 7 models, 6 model families, 1,793 real-world Ethereum Solidity contracts, and 6,142 deduplicated static-analysis alerts from Slither, Conkas, and SmartCheck).
+This repository hosts the Elsevier (`elsarticle`) LaTeX manuscript, modernized bibliography, reproducible publication-quality figure pipeline, and full empirical verification artifacts for our large-scale study (**126,027 logged LLM verdicts**: 123,131 primary + 2,896 targeted ablations across 7 models, 6 model families, 1,793 real-world Ethereum Solidity contracts, and 6,142 deduplicated static-analysis alerts from Slither, Conkas, and SmartCheck).
 
 ### Key Empirical Findings
 - **AST-Guided Semantic Slicing:** Compresses Solidity contracts by **93.3% LOC** (`331.0 → 22.2 LOC`) and prompt tokens by **78.3%–80.6%**, yielding statistically significant high-CC $F_1$ gains on **5 of 7 models** (contract-clustered Holm-$p < 0.0014$, $B=5{,}000$), confirmed on 668 strictly untruncated contracts (clustered $p \le 0.0064$; hierarchical effect-coded truncation regression $\beta=-0.0238, p=0.407$ with full VIF diagnostics).
@@ -16,11 +16,10 @@ This repository hosts the revised Springer Nature (`sn-jnl`) LaTeX manuscript, m
 
 ## Repository Contents
 
-- `main.tex` — Complete Springer Nature `sn-jnl` (`sn-mathphys-ay`) manuscript with EMSE structured abstract and mandatory declarations.
+- `main.tex` — Complete Elsevier `elsarticle` (`elsarticle-harv`) manuscript with JSS structured abstract, Highlights, and mandatory declarations.
 - `references.bib` — 25 verified references (64% from 2024–2026 + seminal foundations and evaluated tools).
 - `generate_figures.py` — Standalone Python (`matplotlib` + `numpy`) script regenerating all 6 vector PDF + 300 DPI PNG figures.
-- `fig1_pipeline.pdf` – `fig6_per_category.pdf` (and `.png` previews) — All 6 publication figures in flat-root layout for Springer Editorial Manager.
-- `SUBMISSION_GUIDE_EMSE.md` — EMSE submission checklist and revision changelog.
+- `fig1_pipeline.pdf` – `fig6_per_category.pdf` (and `.png` previews) — All 6 publication figures in flat-root layout for Elsevier Editorial Manager.
 
 ## Reproducing the Figures
 
@@ -31,7 +30,7 @@ python generate_figures.py
 
 ## Compiling the LaTeX Manuscript
 
-1. Open the official **Springer Nature LaTeX Template** on Overleaf (providing `sn-jnl.cls` and `sn-mathphys-ay.bst`).
+1. Create a new project on Overleaf using the standard Elsevier `elsarticle` class (`elsarticle.cls` and `elsarticle-harv.bst`).
 2. Upload `main.tex`, `references.bib`, and `fig1_pipeline.pdf`–`fig6_per_category.pdf` to the project root (or link this GitHub repository directly).
 3. Select **pdfLaTeX** with main document `main.tex` and compile.
 

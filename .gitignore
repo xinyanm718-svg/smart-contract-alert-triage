@@ -22,5 +22,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+
 # Intermediate extracted .sol copies
 tier2_data/modern_sols/
