@@ -21,3 +21,6 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Intermediate extracted .sol copies
+tier2_data/modern_sols/

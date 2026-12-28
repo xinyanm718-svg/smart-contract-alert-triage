@@ -876,38 +876,41 @@ def make_fig5():
 
 
 # ===========================================================================
-# FIGURE 6: Per-Category Slicing Boundary (Zero Overlap Header)
+# FIGURE 6: Dual-Panel Per-Category Boundary + 6-Model time_manipulation Audit
 # ===========================================================================
 def make_fig6():
     cats = [
-        "Arithmetic\n(n = 521)",
-        "Unchecked Calls\n(n = 268)",
-        "Reentrancy\n(n = 364)",
-        "Denial of Service\n(n = 161)",
-        "Access Control\n(n = 221)",
-        "Time Manipulation\n(n = 308)",
+        "Arithmetic\n(n=521)",
+        "Unchecked\n(n=268)",
+        "Reentrancy\n(n=364)",
+        "DoS\n(n=161)",
+        "Access Ctrl\n(n=221)",
+        "Time Manip.\n(n=308)",
     ]
     ds = np.array([27.8, 2.6, 8.8, 3.0, 11.1, -24.2])
     qw = np.array([19.5, 27.3, 1.1, 7.0, -3.6, -5.7])
 
-    fig, ax = plt.subplots(figsize=(9.8, 4.4))
+    fig = plt.figure(figsize=(12.6, 4.55))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.35, 1.0], wspace=0.25)
+    ax = fig.add_subplot(gs[0])
+    ax2 = fig.add_subplot(gs[1])
+
+    # Panel (a): Per-category slicing delta F1 (DS & Qwen)
     x = np.arange(len(cats))
     w = 0.36
-
     ax.grid(axis="y", linestyle=":", linewidth=0.7, alpha=0.65, color="#BDC3C7")
     ax.set_axisbelow(True)
 
     ax.axvspan(4.52, 5.48, color=C_BG_RED, alpha=0.95, zorder=1)
     ax.axvline(4.52, color=C_RED, linestyle="--", linewidth=1.1, alpha=0.8, zorder=2)
-    ax.text(5.0, 34.8, "Negative Boundary\n(Cross-Function State)", ha="center", va="top",
-            fontsize=8.0, fontweight="bold", color=C_RED,
-            bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_RED, lw=0.8))
+    ax.text(5.0, 35.0, "Negative\nBoundary", ha="center", va="top",
+            fontsize=7.6, fontweight="bold", color=C_RED,
+            bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_RED, lw=0.8))
 
-    ax.text(1.95, 35.8, "Local-Semantic Categories (Predominantly Positive Slicing Gains)",
-            ha="center", va="top", fontsize=8.5, fontweight="bold", color=C_NAVY)
+    ax.text(1.95, 36.2, "Local-Semantic Categories (Positive Gains)",
+            ha="center", va="top", fontsize=8.3, fontweight="bold", color=C_NAVY)
 
     ax.axhline(0.0, color="#2C3E50", linewidth=1.1, zorder=3)
-
     b1 = ax.bar(x - w / 2, ds, width=w, color=C_BLUE, edgecolor=C_NAVY, lw=0.9, zorder=4,
                 label=r"DeepSeek-V3 ($\Delta F_1$, pp)")
     b2 = ax.bar(x + w / 2, qw, width=w, color=C_ORANGE, edgecolor="#6E2C00", lw=0.9, zorder=4,
@@ -919,17 +922,63 @@ def make_fig6():
             va = "bottom" if val >= 0 else "top"
             sign = "+" if val > 0 else ""
             ax.text(bar.get_x() + bar.get_width() / 2, y_txt, f"{sign}{val:.1f}",
-                    ha="center", va=va, fontsize=8.0, fontweight="bold", color=col, zorder=5)
+                    ha="center", va=va, fontsize=7.6, fontweight="bold", color=col, zorder=5)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(cats, fontsize=8.6)
+    ax.set_xticklabels(cats, fontsize=8.1)
     ax.set_xlim(-0.55, 5.55)
-    ax.set_ylim(-30.5, 38.5)
-    ax.set_ylabel(r"$F_1$ Change: AST-Slice minus Full Contract (pp)")
-    ax.set_title(r"Per-Category AST Slicing Boundary on $D_{\mathrm{cal}}$: Local-Semantic Gains vs. Cross-Function Temporal Drop", pad=10)
-    ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
+    ax.set_ylim(-30.5, 39.0)
+    ax.set_ylabel(r"$F_1$ Change: AST-Slice minus Full (pp)")
+    ax.set_title(r"(a) Per-Category $\Delta F_1$ on $D_{\mathrm{cal}}$", pad=8)
+    ax.legend(loc="lower left", fontsize=7.6, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
 
-    plt.tight_layout()
+    # Panel (b): All 6 models on time_manipulation (n=308) showing model-specific split
+    tm_models = ["DeepSeek-V3", "GPT-OSS-20B", "Qwen-Plus", "GLM-4-Flash", "Mistral-5*", "Llama-4*"]
+    tm_deltas = np.array([-24.24, -16.85, -5.74, 2.88, 5.20, 17.61])
+    tm_flips = ["53 TP→FN", "58 TP→FN", "27 TP→FN", "0 TP→FN", "3 TP→FN", "5 TP→FN\n(92 FP→TN)"]
+    tm_cols = [C_RED, "#E74C3C", C_ORANGE, C_SLATE, C_TEAL, C_BLUE]
+
+    y2 = np.arange(len(tm_models))
+    ax2.grid(axis="x", linestyle=":", linewidth=0.7, alpha=0.65, color="#BDC3C7")
+    ax2.set_axisbelow(True)
+    ax2.axvline(0.0, color="#2C3E50", linewidth=1.1, zorder=3)
+
+    bars2 = ax2.barh(y2, tm_deltas, height=0.58, color=tm_cols, edgecolor="#2C3E50", lw=0.8, zorder=4)
+    for idx_m, (bar, val, fl) in enumerate(zip(bars2, tm_deltas, tm_flips)):
+        if val < 0:
+            ax2.text(val - 0.8, bar.get_y() + bar.get_height() / 2, f"{val:+.1f} pp",
+                     ha="right", va="center", fontsize=7.6, fontweight="bold", color="#922B21")
+            ax2.text(1.0, bar.get_y() + bar.get_height() / 2, fl,
+                     ha="left", va="center", fontsize=7.0, color="#566573")
+        else:
+            ax2.text(val + 0.8, bar.get_y() + bar.get_height() / 2, f"{val:+.1f} pp",
+                     ha="left", va="center", fontsize=7.6, fontweight="bold",
+                     color=C_NAVY if idx_m == 5 else "#0E6251")
+            ax2.text(-1.0, bar.get_y() + bar.get_height() / 2, fl.replace("\n", " "),
+                     ha="right", va="center", fontsize=6.9, color="#566573")
+
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels(tm_models, fontsize=8.3, fontweight="bold")
+    ax2.set_xlim(-38.5, 45.5)
+    ax2.set_xlabel(r"time_manipulation $\Delta F_1$ (pp, $n=308$)")
+    ax2.set_title("(b) 6-Model Split on time_manipulation", pad=8)
+
+    # Mechanism callout box cleanly in open right whitespace (zero overlap)
+    ax2.text(
+        44.2, 0.15,
+        "Root-Cause Audit (n=308):\n"
+        "• Fallback: 0.97% (3/308)\n"
+        "• Ext. writes: 91.0% (272/299)\n"
+        "• >20 lines away: 62.9%\n"
+        "*Pareto cascade models",
+        fontsize=6.9, ha="right", va="bottom", color="#1C2833",
+        bbox=dict(boxstyle="round,pad=0.28", fc="#FDFEFE", ec="#ABB2B9", lw=0.8)
+    )
+
+    fig.suptitle(
+        r"Per-Category AST Slicing Boundary & Quantitative Root-Cause Audit on time_manipulation ($D_{\mathrm{cal}}$)",
+        y=1.02
+    )
     save_fig(fig, "fig6_per_category")
 
 
