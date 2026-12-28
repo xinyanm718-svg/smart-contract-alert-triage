@@ -63,6 +63,9 @@
 
 ---
 
-## 四、投稿前作者仅需确认的 1 处 `% TODO [Author]`
+## 四、投稿前确认状态
 
-1. `Declarations` -> **Data availability**：在 EMSE 提交前填入 Zenodo 或 GitHub 复现包链接（EMSE 开放科学政策强烈建议提供；其余作者顺序、通讯邮箱 `max1nyan@163.com` 与无基金声明均已定稿）。
+所有 `% TODO [Author]` 均已填齐定稿：
+* 第一作者：`Deguang Wang`；通讯作者：`Xinyan Ma`（`max1nyan@163.com`）
+* 基金声明：已按 Springer Nature 官方无基金标准措辞写入
+* 复现包链接：已写入 `https://github.com/xinyanm718-svg/smart-contract-alert-triage`（投稿前可将实验原始切片脚本与 JSONL 日志继续推送至同一仓库，或额外归档一份 Zenodo DOI）
