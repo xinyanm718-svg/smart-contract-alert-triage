@@ -2,7 +2,7 @@
 
 ## 一、推荐非 OA（零费用）目标期刊对比与选定
 
-结合论文“大规模实证软件工程研究（123,131 条 LLM 判决日志 + 合约聚类统计检验 + 复现包）”的定位及您“**非 OA、不花钱**”的要求，本次选用 **Springer Nature 旗下 *Empirical Software Engineering* (EMSE)** 官方 `sn-jnl` 模板呈现。
+结合论文“大规模实证软件工程研究（126,027 条 LLM 判决日志：123,131 主实验 + 2,896 专项消融 + 合约聚类统计检验 + 复现包）”的定位及您“**非 OA、不花钱**”的要求，本次选用 **Springer Nature 旗下 *Empirical Software Engineering* (EMSE)** 官方 `sn-jnl` 模板呈现。
 
 | 期刊名称 | 出版商 | 级别 | 出版模式与费用 | LaTeX 模板 | 匹配度亮点 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -40,9 +40,9 @@
 * **Fig. 5 (`fig5_pareto_hybrid.pdf`)**：(a) 补全全部 15 对跨模型族组合点位，突出高 $F_1 > 0.60$ Pareto 前沿及本文 `Llama-4 + Mistral-5` 相对 `Mistral-5 ×2` 的成本与 FPR 优势；(b) 将 Clean LOCO 未见类别迁移由文本框升级为**嵌入式柱状子图**。
 * **Fig. 6 (`fig6_per_category.pdf`)**：重绘按局部语义增益到跨函数负边界排序的对比柱状图，清晰标示 `time_manipulation` 过程内切片负边界。
 
-### 2. 表格全面加粗规范（全部 5 张表）
-* **Table 1–4 与 Table A.1**：所有**本文提出的方法/模式**（AST-Slice、Llama-4+Mistral-5 Pareto 级联、Selective RF-Conf→LLM、Hybrid RF+Sliced-LLM、Complete AST Slice）均已加粗；每个指标列/分区中的**最优数值均已加粗**（Table 2 中与最优统计持平的 Pareto 优解同时加下划线并在表注说明）。
-* Table 2 补充了 `Input` 列（清晰区分 Metadata / Full Contract / AST-Slice），并将原 `Contract-Split F1` 更名为含义明确的 `$D_{\mathrm{test}}^{\mathrm{cg}}$ $F_1$ (Strict)`。
+### 2. 表格全面加粗规范（正文 7 张表 + 附录 4 张表）
+* **Tables 1–7 与 Appendix Tables A.1, C.1–C.3**：所有**本文提出的方法/模式**（AST-Slice、Llama-4+Mistral-5 Pareto 级联、Selective RF-Conf→LLM、Early-Reject Hybrid、Hybrid RF+Sliced-LLM、Complete AST Slice）均已加粗；每个指标列/分区中的**最优数值均已加粗**（Table 3 中与最优统计持平的 Pareto 优解同时加下划线并在表注说明）。
+* **二轮精修新增核心表与理论**：新增 **Model Specification & Reasoning-Token Telemetry 表**（Table 1，完整披露 8 个模型精确 API 标识、端点、执行日期与 `Mistral-5-Nano`/`GPT-OSS-20B` 隐式 `reasoning_tokens` 遥测）、**Proposition 1 闭式基率反超临界条件 $\pi^*$**（Eq. 4，统一低基率反超 +4.42 pp、主集持平与 $D_{\mathrm{ext}}$ 退化），以及 **Appendix C**（分层多模型回归与 VIF、严格 $D_{\mathrm{test}}^{\mathrm{cg}}$ 全 6 类 DASP 分项、Selective 路由带宽敏感性曲线）。
 
 ### 3. 参考文献全面更新（近 2 年占比 64%）
 * 共 **25 篇**全部经核实的真实文献，其中 **2024–2026 年文献占 16 篇（64%）**：新增 FORGE (ICSE 2026)、Smart-LLaMA-DPO (ISSTA 2025)、PropertyGPT (NDSS 2025)、Access Control Benchmark (ASE 2025)、IRIS (ICLR 2025)、RouteLLM (ICLR 2025)、SmartInv (IEEE S&P 2024)、FuzzSlice (ICSE 2024)、FrugalGPT (TMLR 2024)，并修正了 LLM-SmartAudit（IEEE TSE 2025, Vol. 51）与 LLM4SA（ACM TKDD 2024, Vol. 18）的正式发表出处与 DOI。
@@ -68,4 +68,5 @@
 所有 `% TODO [Author]` 均已填齐定稿：
 * 第一作者：`Deguang Wang`；通讯作者：`Xinyan Ma`（`max1nyan@163.com`）
 * 基金声明：已按 Springer Nature 官方无基金标准措辞写入
-* 复现包链接：已写入 `https://github.com/xinyanm718-svg/smart-contract-alert-triage`（投稿前可将实验原始切片脚本与 JSONL 日志继续推送至同一仓库，或额外归档一份 Zenodo DOI）
+* 复现包链接：已写入 `https://github.com/xinyanm718-svg/smart-contract-alert-triage`（录用后同步归档至 Zenodo 生成永久 DOI）
+* 署名合规核查提示：二轮审稿特别提醒请确认“导师（Deguang Wang）一作、学生（Xinyan Ma，承担 8/11 项 CRediT 工作）二作兼通讯”既符合本校学位成果认定规定，也能回应 COPE/Springer Nature 关于初稿与实验主导者排序的一致性核查。

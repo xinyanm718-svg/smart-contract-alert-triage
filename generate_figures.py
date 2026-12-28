@@ -182,16 +182,17 @@ def make_fig1():
     )
 
     ev_box = FancyBboxPatch(
-        (0.18, 0.22), 2.28, 1.18,
+        (0.18, 0.16), 2.28, 1.32,
         boxstyle="round,pad=0.04,rounding_size=0.08",
         facecolor="#F8F9F9", edgecolor="#BDC3C7", linewidth=1.0, zorder=2
     )
     ax.add_patch(ev_box)
-    ax.text(0.28, 1.30, "Evaluation Splits:", fontsize=7.6, fontweight="bold", color="#2C3E50", va="top")
-    ax.text(0.28, 1.07, "• D_cal (30%, n = 1,843)", fontsize=7.2, color="#34495E", va="top")
-    ax.text(0.28, 0.85, "• D_test (70%, n = 4,299)", fontsize=7.2, color="#34495E", va="top")
-    ax.text(0.28, 0.63, "• D_test^cg (0% ovlp, n = 4,276)", fontsize=7.1, color="#34495E", va="top")
-    ax.text(0.28, 0.41, "• D_ext (external, n = 46)", fontsize=7.2, color="#34495E", va="top")
+    ax.text(0.28, 1.40, "Evaluation Splits:", fontsize=7.5, fontweight="bold", color="#2C3E50", va="top")
+    ax.text(0.28, 1.19, "• D_cal / D_test (1,843 / 4,299)", fontsize=6.9, color="#34495E", va="top")
+    ax.text(0.28, 0.99, "• D_test^unseen (n = 1,653)", fontsize=6.9, color="#34495E", va="top")
+    ax.text(0.28, 0.79, "• D_cal^cg / D_test^cg (0% ovlp)", fontsize=6.9, color="#34495E", va="top")
+    ax.text(0.28, 0.59, "• D_ext (external, n = 46)", fontsize=6.9, color="#34495E", va="top")
+    ax.text(0.28, 0.39, "• Modern 0.7–0.8x probe (n=42)", fontsize=6.9, color="#34495E", va="top")
 
     # --- Top Panel: Part I (Zero-Shot Pipeline) ---
     draw_panel(
@@ -242,10 +243,10 @@ def make_fig1():
         "Zero-Shot Output (Ours)",
         [
             ("AND Verdict (v1 ∧ v2)", "bold"),
-            ("D_test F1: 0.6196", "highlight"),
-            ("D_test^cg F1: 0.6278", "highlight"),
+            ("F1: 0.6196 (0.6278 cg)", "highlight"),
             ("FPR: 21.55% (−8.19 pp)", "bold"),
-            ("Eff. Cost: 1,002 tok", "bold"),
+            ("1,002 tok | 3.30 s (−29.9%)", "bold"),
+            ("$0.169/1k (−57.4% USD)", "highlight"),
             "Clean LOCO: 0.4578",
         ],
         edge=C_TEAL, bg=C_BG_TEAL, header_bg=C_TEAL
@@ -324,7 +325,7 @@ def make_fig1():
             ("Hybrid (GLM + Mistral)", "bold"),
             ("F1: 0.7460 (0.7459 cg)", "highlight"),
             ("Selective RF → LLM", "bold"),
-            "F1: 0.7193 cg (44.1% LLM)",
+            "0.7193 cg | 1.57s | $0.085/1k",
         ],
         edge=C_PURPLE, bg=C_BG_PURPLE, header_bg=C_PURPLE
     )
@@ -512,9 +513,12 @@ def make_fig3():
         y_slice = slice_f1[i] + 0.011
         if abs(full_f1[i] - 0.3395) < 0.03:
             y_full = full_f1[i] - 0.036
-        ax1.text(x[i] - w / 2, y_full, f"{full_f1[i]:.3f}",
+        # Standard half-up rounding to 3 decimals (consistent with Table 1: 0.4065 -> 0.407)
+        s_full = f"{full_f1[i] + 1e-9:.3f}"
+        s_slice = f"{slice_f1[i] + 1e-9:.3f}"
+        ax1.text(x[i] - w / 2, y_full, s_full,
                  ha="center", va="bottom", fontsize=7.2, color="#34495E", bbox=halo, zorder=5)
-        ax1.text(x[i] + w / 2, y_slice, f"{slice_f1[i]:.3f}",
+        ax1.text(x[i] + w / 2, y_slice, s_slice,
                  ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=C_NAVY, bbox=halo, zorder=5)
 
     ax1.set_xticks(x)
@@ -798,8 +802,8 @@ def make_fig5():
         "", xy=(l4_m[1] + 28, l4_m[2] + 0.5), xytext=(1708, 29.4),
         arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.2, ls=":")
     )
-    ax1.text(1465, 26.8, "−42.2% tok\n−8.2 pp FPR\n(F1 tied, p=0.765)",
-             fontsize=7.0, fontweight="bold", color=C_RED, ha="center", va="center",
+    ax1.text(1465, 26.8, "−42.2% tok | −57.4% USD\n−8.2 pp FPR\n(F1 tied, cl. p=0.736)",
+             fontsize=6.8, fontweight="bold", color=C_RED, ha="center", va="center",
              bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=C_RED, alpha=0.92, lw=0.7))
 
     ax1.set_xlim(320, 2860)
@@ -829,9 +833,9 @@ def make_fig5():
     ax2.axhline(0.6196, color=C_BLUE, ls="--", lw=1.6,
                 label="Zero-Shot Sliced LLM (Llama-4 + Mistral-5, Ours: 0.620)")
     ax2.axhline(0.7161, color=C_ORANGE, ls=":", lw=1.8,
-                label="Selective RF-Conf → LLM (Ours: 0.716, 43.2% LLM calls)")
+                label="Selective RF-Conf → LLM (Ours: 0.716; 0.719 cg, $0.085/1k)")
     ax2.axhline(0.7450, color=C_TEAL, ls="-", lw=2.2,
-                label=r"Hybrid RF + Sliced-LLM (Ours: 0.745, $+7.0$ pp vs. RF)")
+                label=r"Hybrid RF + Sliced-LLM (Ours: 0.745; GLM 0.746 cg)")
 
     ax2.scatter([1843], [0.7450], s=180, marker="*", color=C_TEAL, edgecolor="#0B5345", lw=1.0, zorder=6)
     ax2.annotate(
