@@ -1,25 +1,34 @@
 # AST-Guided Slicing and Verifier Cascades for Smart Contract Alert Triage
 
 **Authors:** Deguang Wang, Xinyan Ma\* (`max1nyan@163.com`)  
-**Affiliation:** School of Software, Dalian Jiaotong University, Dalian, 116028, Liaoning, China  
-**Target Venue:** *Journal of Systems and Software* (JSS, Elsevier — Traditional Subscription / Non-OA)
+**Affiliation:** Dalian Jiaotong University, Dalian, 116028, China  
+**Target Venue:** *Journal of Systems and Software* (JSS, Elsevier)
 
 ## Overview
 
-This repository hosts the Elsevier (`elsarticle`) LaTeX manuscript, modernized bibliography, reproducible publication-quality figure pipeline, and full empirical verification artifacts for our large-scale study (**126,027 logged LLM verdicts**: 123,131 primary + 2,896 targeted ablations across 7 models, 6 model families, 1,793 real-world Ethereum Solidity contracts, and 6,142 deduplicated static-analysis alerts from Slither, Conkas, and SmartCheck).
+This replication package hosts the evaluation scripts, statistical audit outputs, figure-generation pipeline, and targeted empirical verification artifacts accompanying our study on LLM-assisted static alert triage for Ethereum smart contracts (**128,098 logged LLM verdicts**: 123,131 primary runs + 4,967 targeted follow-up ablations and audits across 7 models, 6 model families, 1,793 real-world Solidity contracts, and 6,142 deduplicated static alerts from Slither, Conkas, and SmartCheck).
+
+> **Note on Manuscript Source:** The full manuscript LaTeX source is withheld from this public repository during peer review; all verification artifacts, audit logs, and analysis scripts required to reproduce the reported empirical results and figures are provided below.
 
 ### Key Empirical Findings
-- **AST-Guided Semantic Slicing:** Compresses Solidity contracts by **93.3% LOC** (`331.0 → 22.2 LOC`) and prompt tokens by **78.3%–80.6%**, yielding statistically significant high-CC $F_1$ gains on **5 of 7 models** (contract-clustered Holm-$p < 0.0014$, $B=5{,}000$), confirmed on 668 strictly untruncated contracts (clustered $p \le 0.0064$; hierarchical effect-coded truncation regression $\beta=-0.0238, p=0.407$ with full VIF diagnostics).
-- **6×6 Error Correlation, Closed-Form Crossover $\pi^*$, & Cost–Latency–FPR Pareto Cascading:** Same-model resampling exhibits strong error coupling ($\hat{\rho}_{\mathrm{FP}} \in [0.68, 0.95]$), whereas cross-family pairing (`Llama-4-Scout + Mistral-5-Nano`, $\hat{\rho}_{\mathrm{FP}} = 0.341$, reproduced identically when selected strictly on zero-overlap $D_{\mathrm{cal}}^{\mathrm{cg}}$) yields a closed-form base-rate crossover ($\pi^* = 20.36\%$ on $D_{\mathrm{test}}$, $18.92\%$ on $D_{\mathrm{test}}^{\mathrm{cg}}$) unifying all prevalence regimes: it statistically ties `Mistral-5-Nano ×2` in $F_1$ (`0.6196` vs. `0.6222`, clustered $p=0.736$; `0.6278` vs. `0.6344` on $D_{\mathrm{test}}^{\mathrm{cg}}$, $p=0.405$) while cutting **FPR by 8.19 pp**, **tokens by 42.2%**, **wall-clock latency by 29.9%** (`3.30 s` vs. `4.71 s`), and **USD cost by 57.4%** (`$0.169` vs. `$0.396` per 1k alerts), with tight 3-seed stability (`±0.33 pp`) and **+4.42 pp higher raw $F_1$** under raw-stream multiplicity reweighting on strict $D_{\mathrm{test}}^{\mathrm{cg}}$ ($\pi=14.79\%$) and **+2.51 pp** in the non-ambiguous low-base-rate stress test ($\pi=13.38\%$).
-- **Supervised AWI vs. Zero-Shot LLMs & Hybrid Synergy:** Supervised RF-200 collapses on unseen vulnerability categories (Clean LOCO Macro-$F_1 = 0.0512$ vs. `0.4578` for zero-shot sliced LLMs), while fusing RF metadata with sliced LLM verdicts reaches $F_1 = \mathbf{0.7450}$ on $D_{\mathrm{test}}$ and $\mathbf{0.7215}$–$\mathbf{0.7459}$ on strict zero-overlap $D_{\mathrm{test}}^{\mathrm{cg}}$ ($+6.86$ pp, clustered $p < 0.0002$; selective RF-confidence routing reaches `0.7193` on $D_{\mathrm{test}}^{\mathrm{cg}}$ at `44.1%` LLM calls, `511` tok, `1.57 s`, and `$0.085`/1k alerts).
-- **Quantitative Boundary, Reasoning-Token, & 3-Way Same-Endpoint Audits:** Rules out AST parsing failure on `time_manipulation` (`0.97%` fallback vs. `91.0%` cross-function state writes), confirms checkpoint-dependent sensitivity via a complete 3-way same-endpoint OpenRouter `DeepSeek-V3` control (Full `0.6102` → BaseSlice `0.7771` [+16.70 pp, $p=0.0002$] → StateMut `0.6402` [-13.70 pp via FPR explosion `44.71% → 90.00%`]), contrasts that with recall collapse on `Qwen-Plus` (`-20.08 pp`), isolates the rare-class `access_control` ($\pi=1.61\%$) boundary across all 6 DASP categories on $D_{\mathrm{test}}^{\mathrm{cg}}$, exposes hidden `reasoning_tokens` telemetry on `Mistral-5-Nano` (73–78% of CT) and `GPT-OSS-20B` (87–92% of CT), verifies $T=0.0$ vs. 3-seed $T=0.7$ stability, and probes synthetic Solidity `0.7.x`–`0.8.x` compiler compatibility.
+
+- **AST-Guided Semantic Slicing:** Compresses Solidity contracts by **93.3% LOC** (`331.0 → 22.2 LOC`) and prompt tokens by **78.3%–80.6%**, yielding statistically significant high-CC $F_1$ gains on **5 of 7 models** (contract-clustered monotonic Holm-$p < 0.0014$, $B=5{,}000$), confirmed on 668 strictly untruncated alerts (clustered $p \le 0.0064$; hierarchical truncation regression $\beta=-0.0238, p=0.407$ with full VIF diagnostics and a complete 7-model $2\times 2$ $\mathrm{LOC}\times\mathrm{CC}$ quadrant audit).
+- **6×6 Error Correlation, Closed-Form Crossover $\pi^*$, & Cost–Latency–FPR Pareto Cascading:** Same-model resampling exhibits tight error coupling ($\hat{\rho}_{\mathrm{FP}} \in [0.68, 0.95]$), whereas cross-family pairing (`Llama-4-Scout + Mistral-5-Nano`, $\hat{\rho}_{\mathrm{FP}} = 0.341$, selected strictly on zero-overlap $D_{\mathrm{cal}}^{\mathrm{cg}}$) yields a closed-form base-rate crossover ($\pi^* = 20.36\%$ on $D_{\mathrm{test}}$, $18.92\%$ on $D_{\mathrm{test}}^{\mathrm{cg}}$). On strict zero-overlap $D_{\mathrm{test}}^{\mathrm{cg}}$, it matches `Mistral-5-Nano ×2` within $\pm 2$ pp TOST (`0.6278` vs. `0.6344`, 90% CI `[-1.98, +0.64]` pp, $p_{\mathrm{TOST}} < 0.05$) while cutting **FPR by 8.41 pp**, **tokens by 41.3%**, **wall-clock latency by 29.0%**, and **USD cost by 56.7%** (`$0.169`/1k alerts), beats both Full-Contract and Sliced-Input GPTLens (`+21.64` to `+29.66` pp, $p \le 0.0002$), maintains tight 3-seed stability (`±0.33 pp`), and gains **+4.42 pp** under raw-stream multiplicity reweighting ($\pi=14.79\%$).
+- **Supervised AWI vs. Zero-Shot LLMs & Hybrid Synergy:** Supervised RF-200 collapses on unseen vulnerability categories (Clean LOCO Macro-$F_1 = 0.0512$, PR-AUC `0.1850`, oracle `0.2261` vs. `0.4578` for zero-shot sliced LLMs). On strict zero-overlap $D_{\mathrm{test}}^{\mathrm{cg}}$, fusing sliced LLM verdicts with RF lifts micro-$F_1$ to **0.7215** (`L4+Mistral`) and **0.7459** (`GLM+Mistral`; **0.7516** micro-$F_1$ and **0.5695** Macro-$F_1$ with per-category OOB calibration, $p \le 0.0002$), while selective RF-confidence routing reaches `0.7193` micro-$F_1$, `0.5515` Macro-$F_1$, and `0.7987` $F_2$ at `44.1%` LLM calls (`511` tok, `1.57 s`, `$0.085`/1k alerts).
+- **Boundary, Endpoint-Drift, Reasoning-Token, & Anti-Memorization Audits:** Includes a 900-call 6-category raw-text cross-endpoint `DeepSeek-V3` audit (`100%` valid JSON), 896-call Sliced-Input GPTLens controls with per-call `latency_ms`, stratified `n=25`/model live `reasoning_tokens` telemetry (`83.9%` on `Mistral-5-Nano`, `89.7%` on `GPT-OSS-20B`, `0.0%` on `DeepSeek-V3`), a 200-call (`n=100`) identifier-obfuscation anti-memorization probe (`91.0%` cascade agreement, $\Delta F_1 = -3.31$ pp, $p=0.5776$), and a synthetic Solidity `0.7.x`–`0.8.x` compatibility probe.
 
 ## Repository Contents
 
-- `main.tex` — Complete Elsevier `elsarticle` (`elsarticle-harv`) manuscript with JSS structured abstract, Highlights, and mandatory declarations.
-- `references.bib` — 25 verified references (64% from 2024–2026 + seminal foundations and evaluated tools).
-- `generate_figures.py` — Standalone Python (`matplotlib` + `numpy`) script regenerating all 6 vector PDF + 300 DPI PNG figures.
-- `fig1_pipeline.pdf` – `fig6_per_category.pdf` (and `.png` previews) — All 6 publication figures in flat-root layout for Elsevier Editorial Manager.
+- `generate_figures.py` — Standalone Python (`matplotlib` + `numpy`) script regenerating all 6 vector PDF + 300 DPI PNG figures (`fig1_pipeline` – `fig6_per_category`).
+- `run_tier1_offline_audit.py`, `run_tier2_experiments.py`, `run_tier2a_ds_control.py`, `run_round2_offline_audit.py`, `run_round2_api_checks.py`, `run_round3_final_polish.py`, `prep_tier2_offline.py`, `analyze_tier2_results.py` — Offline statistical audit, bootstrap/TOST, calibration, and targeted follow-up experiment scripts.
+- `tier1_audit_results.json`, `tier2_audit_results.json`, `round2_ds_or_3way.json`, `round2_precision_audit.json`, `round3_final_polish.json`, `planB_complete_audit.json` — Structured JSON audit summaries.
+- `tier2_data/` — Stratified subsets, state-mutator enhanced slices, and synthetic Solidity `0.7.x`–`0.8.x` probes.
+- `tier2_results/` — Structured JSONL verdict logs for all 4,967 targeted follow-up ablations and audits, including full raw completion text for the 2,071 Dec. 30 audit runs:
+  - `planB_ds_direct_300.jsonl` & `planB_ds_or_slice_300.jsonl` (900-call 6-category raw-text DeepSeek-V3 cross-endpoint audit)
+  - `planB_gptlens_sliced_ds301.jsonl` & `planB_gptlens_sliced_l4_595.jsonl` (896-call Sliced-Input GPTLens controls with `latency_ms`)
+  - `planB_reasoning_spot25.jsonl` (75-call `n=25`/model live `reasoning_tokens` telemetry probes)
+  - `planC_obf_100.jsonl` (200-call `n=100` identifier-obfuscation anti-memorization audit)
+  - `tier2a_deepseek_or_baseslice.jsonl`, `tier2a_deepseek_or_full.jsonl`, `tier2a_tm_repair_verdicts.jsonl`, `tier2b_temp_seed_verdicts.jsonl`, `tier2c_modern_verdicts.jsonl` (3-way OpenRouter control, state-mutator ablation, $T=0.0$ / 3-seed $T=0.7$ stability, and modern Solidity probe logs).
 
 ## Reproducing the Figures
 
@@ -28,12 +37,6 @@ pip install matplotlib numpy
 python generate_figures.py
 ```
 
-## Compiling the LaTeX Manuscript
+## Data Availability & Archival Plan
 
-1. Create a new project on Overleaf using the standard Elsevier `elsarticle` class (`elsarticle.cls` and `elsarticle-harv.bst`).
-2. Upload `main.tex`, `references.bib`, and `fig1_pipeline.pdf`–`fig6_per_category.pdf` to the project root (or link this GitHub repository directly).
-3. Select **pdfLaTeX** with main document `main.tex` and compile.
-
-## License & Data Availability
-
-Underlying benchmark contracts derive from Salzano et al. (*Empirical Software Engineering*, 2026). Full slicing scripts, Round-1/Round-2 audit scripts, and the 126,027 raw JSONL LLM verdict logs (123,131 primary + 2,896 targeted ablations) are prepared for public GitHub + archival Zenodo DOI release.
+The underlying Ethereum Solidity contracts and ground-truth labels originate from the publicly available on-chain benchmark of Salzano et al. (*Empirical Software Engineering*, 2026) and contain no personal data or proprietary private protocols. Structured JSONL verdict logs (recording parsed verdicts, token counts, and per-call latencies; with full raw completion text archived for the 2,071 Dec. 30 audit runs while primary Dec. 24–25 logs omit raw completion strings in the compact schema) and all evaluation scripts will be mirrored to a permanent read-only Zenodo archive with a persistent DOI upon acceptance.

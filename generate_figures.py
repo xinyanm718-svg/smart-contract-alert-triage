@@ -527,7 +527,11 @@ def make_fig3():
     ax1.set_ylim(0.0, 0.79)
     ax1.set_ylabel(r"High-CC Alert-Triage $F_1$ ($D_{\mathrm{cal}}, n = 895$)")
     ax1.set_title(r"(a) Full-Contract vs. AST-Guided Slice $F_1$", pad=8)
-    ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
+    leg3a = ax1.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
+    for txt in leg3a.get_texts():
+        if "Ours" in txt.get_text():
+            txt.set_fontweight("bold")
+            txt.set_color(C_NAVY)
 
     # Panel (b): Forest plot of ΔF1 with zero legend overlap
     y_pos = np.arange(len(models))[::-1]
@@ -561,7 +565,11 @@ def make_fig3():
 
     ax2.scatter([], [], color=C_TEAL, marker="o", s=38, label=r"Significant (Holm-$p < 0.0014$)")
     ax2.scatter([], [], color=C_SLATE, marker="s", s=38, label=r"Non-significant (Holm-$p > 0.05$)")
-    ax2.legend(loc="lower right", fontsize=7.3, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
+    leg3b = ax2.legend(loc="lower right", fontsize=7.3, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
+    for txt in leg3b.get_texts():
+        if txt.get_text().startswith("Significant"):
+            txt.set_fontweight("bold")
+            txt.set_color(C_TEAL)
 
     fig.suptitle(
         r"AST-Guided Slicing Drives Statistically Significant High-CC $F_1$ Gains on 5 of 7 Models ($D_{\mathrm{cal}}, n = 895$)",
@@ -617,6 +625,15 @@ def make_fig4():
         ax.set_yticks(np.arange(6))
         ax.set_xticklabels(short, rotation=32, ha="right", fontsize=8.3)
         ax.set_yticklabels(labels if ax is ax_cal else [""] * 6, fontsize=8.3)
+        for idx_t, lbl in enumerate(ax.get_xticklabels()):
+            if idx_t in (3, 4):
+                lbl.set_fontweight("bold")
+                lbl.set_color("#0B5345")
+        if ax is ax_cal:
+            for idx_t, lbl in enumerate(ax.get_yticklabels()):
+                if idx_t in (3, 4):
+                    lbl.set_fontweight("bold")
+                    lbl.set_color("#0B5345")
         ax.set_title(title, pad=8)
 
         for spine in ax.spines.values():
@@ -627,12 +644,16 @@ def make_fig4():
         for i in range(6):
             for j in range(6):
                 val = mat[i, j]
-                txt_col = "white" if val >= 0.62 else "#1C2833"
+                is_ours_pair = (i, j) in ((3, 4), (4, 3))
+                if is_ours_pair:
+                    txt_col = "#0B5345"
+                else:
+                    txt_col = "white" if val >= 0.62 else "#1C2833"
                 ax.text(
                     j, i, f"{val:.2f}",
                     ha="center", va="center",
-                    fontsize=7.9,
-                    fontweight="bold" if i == j else "normal",
+                    fontsize=8.3 if is_ours_pair else 7.9,
+                    fontweight="bold" if (i == j or is_ours_pair) else "normal",
                     color=txt_col
                 )
             rect = Rectangle((i - 0.48, i - 0.48), 0.96, 0.96,
@@ -691,7 +712,11 @@ def make_fig4():
     ax_sc.set_xlabel(r"Calibration $\hat{\rho}_{\mathrm{FP}}$ ($D_{\mathrm{cal}}$)")
     ax_sc.set_ylabel(r"Held-Out $\hat{\rho}_{\mathrm{FP}}$ ($D_{\mathrm{test}}$)")
     ax_sc.set_title("(c) Calibration-to-Test Stability", pad=8)
-    ax_sc.legend(loc="upper left", fontsize=7.2, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
+    leg4 = ax_sc.legend(loc="upper left", fontsize=7.2, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
+    for txt in leg4.get_texts():
+        if "Ours" in txt.get_text():
+            txt.set_fontweight("bold")
+            txt.set_color("#0B5345")
 
     fig.suptitle(
         r"$6 \times 6$ False-Positive Error Correlation: High Same-Model Coupling (Black Box) vs. Stable Cross-Family Diversity ($r_{\mathrm{15\text{-}pair}} = 0.9954$)",
@@ -895,8 +920,8 @@ def make_fig6():
     ds = np.array([27.8, 2.6, 8.8, 3.0, 11.1, -24.2])
     qw = np.array([19.5, 27.3, 1.1, 7.0, -3.6, -5.7])
 
-    fig = plt.figure(figsize=(12.6, 4.55))
-    gs = gridspec.GridSpec(1, 2, width_ratios=[1.35, 1.0], wspace=0.25)
+    fig = plt.figure(figsize=(13.0, 4.55))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.30, 1.05], wspace=0.33)
     ax = fig.add_subplot(gs[0])
     ax2 = fig.add_subplot(gs[1])
 
@@ -938,7 +963,7 @@ def make_fig6():
     ax.legend(loc="lower left", fontsize=7.6, frameon=True, facecolor="white", framealpha=0.95, edgecolor="#D5D8DC")
 
     # Panel (b): All 6 models on time_manipulation (n=308) showing checkpoint/model-specific split
-    tm_models = ["DeepSeek-V3\n(direct API)", "GPT-OSS-20B", "Qwen-Plus", "GLM-4-Flash", "Mistral-5*", "Llama-4*"]
+    tm_models = ["DeepSeek-V3\n(direct API)", "GPT-OSS-20B", "Qwen-Plus", "GLM-4-Flash", "Mistral-5*\n(Ours)", "Llama-4*\n(Ours)"]
     tm_deltas = np.array([-24.24, -16.85, -5.74, 2.88, 5.20, 17.61])
     tm_flips = ["53 TP→FN", "58 TP→FN", "27 TP→FN", "0 TP→FN", "3 TP→FN", "5 TP→FN\n(92 FP→TN)"]
     tm_cols = [C_RED, "#E74C3C", C_ORANGE, C_SLATE, C_TEAL, C_BLUE]
@@ -949,6 +974,10 @@ def make_fig6():
     ax2.axvline(0.0, color="#2C3E50", linewidth=1.1, zorder=3)
 
     bars2 = ax2.barh(y2, tm_deltas, height=0.58, color=tm_cols, edgecolor="#2C3E50", lw=0.8, zorder=4)
+    bars2[4].set_edgecolor("#0B5345")
+    bars2[4].set_linewidth(1.3)
+    bars2[5].set_edgecolor(C_NAVY)
+    bars2[5].set_linewidth(1.3)
     for idx_m, (bar, val, fl) in enumerate(zip(bars2, tm_deltas, tm_flips)):
         if val < 0:
             ax2.text(val - 0.8, bar.get_y() + bar.get_height() / 2, f"{val:+.1f} pp",
@@ -957,13 +986,23 @@ def make_fig6():
                      ha="left", va="center", fontsize=7.0, color="#566573")
         else:
             ax2.text(val + 0.8, bar.get_y() + bar.get_height() / 2, f"{val:+.1f} pp",
-                     ha="left", va="center", fontsize=7.6, fontweight="bold",
+                     ha="left", va="center", fontsize=7.9 if idx_m >= 4 else 7.5, fontweight="bold",
                      color=C_NAVY if idx_m == 5 else "#0E6251")
             ax2.text(-1.0, bar.get_y() + bar.get_height() / 2, fl.replace("\n", " "),
                      ha="right", va="center", fontsize=6.9, color="#566573")
 
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(tm_models, fontsize=8.3, fontweight="bold")
+    ax2.set_yticklabels(tm_models, fontsize=8.2)
+    for idx_m, lbl in enumerate(ax2.get_yticklabels()):
+        if idx_m == 5:
+            lbl.set_fontweight("bold")
+            lbl.set_color(C_NAVY)
+        elif idx_m == 4:
+            lbl.set_fontweight("bold")
+            lbl.set_color("#0E6251")
+        else:
+            lbl.set_fontweight("normal")
+            lbl.set_color("#34495E")
     ax2.set_xlim(-38.5, 54.0)
     ax2.set_xlabel(r"time_manipulation $\Delta F_1$ (pp, $n=308$)")
     ax2.set_title("(b) 6-Model Split on time_manipulation", pad=8)
