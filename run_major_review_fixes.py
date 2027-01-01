@@ -11,6 +11,8 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 MVP_ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
 WORK_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
@@ -149,11 +151,11 @@ def run_split(tr_ids, te_ids, label):
             gkf = GroupKFold(n_splits=5)
             p_oof = np.zeros(len(y_tr))
             for tr_i, va_i in gkf.split(X_tr, y_tr, g_tr):
-                m = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42) if kind == "lr" else HistGradientBoostingClassifier(max_depth=6, random_state=42)
+                m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42)) if kind == "lr" else HistGradientBoostingClassifier(max_depth=6, random_state=42)
                 m.fit(X_tr[tr_i], y_tr[tr_i])
                 p_oof[va_i] = m.predict_proba(X_tr[va_i])[:, 1]
             thr = best_thr(y_tr, p_oof)
-            m = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42) if kind == "lr" else HistGradientBoostingClassifier(max_depth=6, random_state=42)
+            m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42)) if kind == "lr" else HistGradientBoostingClassifier(max_depth=6, random_state=42)
             m.fit(X_tr, y_tr)
             p_te = m.predict_proba(X_te)[:, 1]
         yp = (p_te >= thr).astype(int)
