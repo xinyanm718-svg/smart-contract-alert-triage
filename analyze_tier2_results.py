@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Analyze all Tier 2 API experiment results alongside existing baseline logs:
@@ -14,8 +15,8 @@ from pathlib import Path
 from collections import defaultdict
 import numpy as np
 
-MVP_ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP_ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK_DIR = Path(__file__).resolve().parent
 T2_DIR = WORK_DIR / "tier2_data"
 T2_OUT = WORK_DIR / "tier2_results"
 RES_DIR = MVP_ROOT / "results" / "six_models"

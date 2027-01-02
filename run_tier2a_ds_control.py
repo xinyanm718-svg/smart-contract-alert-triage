@@ -8,8 +8,8 @@ import numpy as np
 import run_tier2_experiments as rt2
 from analyze_tier2_results import calc_metrics, clustered_bs
 
-MVP_ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP_ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK_DIR = Path(__file__).resolve().parent
 OUT_PATH = WORK_DIR / "tier2_results" / "tier2a_deepseek_or_baseslice.jsonl"
 
 slices_full = {r["id"]: r for r in (json.loads(l) for l in open(MVP_ROOT / "data" / "slices_full.jsonl", encoding="utf-8") if l.strip())}

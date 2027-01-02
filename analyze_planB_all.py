@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Complete Plan B Statistical Audit (100% Real Logged Data):
@@ -20,8 +21,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
-MVP = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK = Path(__file__).resolve().parent
 RES = MVP / "results" / "six_models"
 T2O = WORK / "tier2_results"
 

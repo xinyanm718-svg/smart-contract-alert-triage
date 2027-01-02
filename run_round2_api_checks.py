@@ -16,8 +16,8 @@ from openai import AsyncOpenAI
 import run_tier2_experiments as rt2
 from analyze_tier2_results import calc_metrics, clustered_bs
 
-MVP_ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP_ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK_DIR = Path(__file__).resolve().parent
 RES_DIR = MVP_ROOT / "results" / "six_models"
 OUT_FULL = WORK_DIR / "tier2_results" / "tier2a_deepseek_or_full.jsonl"
 

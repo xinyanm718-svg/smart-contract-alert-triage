@@ -23,11 +23,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
+ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
 DATA_PATH = ROOT / "data" / "slices_full.jsonl"
 RES_DIR = ROOT / "results" / "six_models"
 SALZANO_DIR = ROOT / "external" / "salzano"
-OUT_JSON = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage\tier1_audit_results.json")
+OUT_JSON = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
 
 print("Loading slices_full.jsonl ...")
 items = {}

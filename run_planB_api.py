@@ -12,8 +12,8 @@ from pathlib import Path
 from collections import defaultdict
 from openai import AsyncOpenAI
 
-MVP = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK = Path(__file__).resolve().parent
 RES = MVP / "results" / "six_models"
 OUT_DIR = WORK / "tier2_results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Precision Offline Computation for Second-Round EMSE Review Fixes:
@@ -22,8 +23,8 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-MVP_ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP_ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK_DIR = Path(__file__).resolve().parent
 RES_DIR = MVP_ROOT / "results" / "six_models"
 SALZANO_DIR = MVP_ROOT / "external" / "salzano"
 

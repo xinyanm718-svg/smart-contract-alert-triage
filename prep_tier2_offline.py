@@ -24,8 +24,8 @@ from slither.core.declarations import Function
 
 logging.getLogger("CryticCompile").setLevel(logging.ERROR)
 
-ROOT = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-OUT_DIR = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage\tier2_data")
+ROOT = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+OUT_DIR = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 SOLC_BINS = ROOT / "solc_bins"
 SALZANO_DIR = ROOT / "external" / "salzano"

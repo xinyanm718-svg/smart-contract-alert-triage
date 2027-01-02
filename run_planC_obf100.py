@@ -12,8 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.request
 import numpy as np
 
-MVP = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK = Path(__file__).resolve().parent
 RES = MVP / "results" / "six_models"
 T2O = WORK / "tier2_results"
 T2O.mkdir(exist_ok=True)

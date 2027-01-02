@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Round-3 Final Polish Diagnostics:
@@ -15,8 +16,8 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-MVP = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\sc-cascade-mvp")
-WORK = Path(r"C:\Users\keaiy\.gemini\antigravity\scratch\emse-smart-contract-triage")
+MVP = Path(os.environ.get("SC_MVP_ROOT", str(Path(__file__).resolve().parent)))
+WORK = Path(__file__).resolve().parent
 RES = MVP / "results" / "six_models"
 
 items = {r["id"]: r for r in (json.loads(l) for l in open(MVP / "data" / "slices_full.jsonl", encoding="utf-8") if l.strip())}
