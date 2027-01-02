@@ -339,8 +339,8 @@ print("\n=== 4. Unified Contract-Clustered Bootstrap (B=5,000) Across Previously
 # (a) Untruncated LOC x CC quadrants on D_cal
 cal_loc_med = np.median([items[i]["loc"] for i in cal_ids])
 cal_cc_med = np.median([items[i]["cc"] for i in cal_ids])
-long_complex_untrunc = [i for i in cal_ids if items[i]["loc"] > cal_loc_med and items[i]["cc"] > cal_cc_med and len(items[i]["full_code"]) <= 20000]
-short_complex_untrunc = [i for i in cal_ids if items[i]["loc"] <= cal_loc_med and items[i]["cc"] > cal_cc_med and len(items[i]["full_code"]) <= 20000]
+long_complex_untrunc = [i for i in cal_ids if items[i]["loc"] > cal_loc_med and items[i]["cc"] > cal_cc_med and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000]
+short_complex_untrunc = [i for i in cal_ids if items[i]["loc"] <= cal_loc_med and items[i]["cc"] > cal_cc_med and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000]
 print(f"  Quadrant sizes: Long-Complex Untruncated n={len(long_complex_untrunc)} ({len(set(items[i]['contract'] for i in long_complex_untrunc))} contracts), "
       f"Short-Complex Untruncated n={len(short_complex_untrunc)} ({len(set(items[i]['contract'] for i in short_complex_untrunc))} contracts)")
 
@@ -407,7 +407,7 @@ for m in M7:
                 "gain": c_s - c_f,
                 "log_cc": math.log1p(items[i]["cc"]),
                 "log_loc": math.log1p(items[i]["loc"]),
-                "is_trunc": int(len(items[i]["full_code"]) > 20000),
+                "is_trunc": int(items[i].get("full_chars", len(items[i].get("full_code", ""))) > 20000),
             })
 df_reg = pd.DataFrame(rows_reg)
 # Fit OLS with model fixed effects and contract-clustered Liang-Zeger sandwich SEs (pure numpy, no extra deps!)

@@ -49,7 +49,7 @@ for m in ["deepseek", "gptoss", "qwen", "glm", "mistral", "llama4", "llama3b"]:
                 "model": m, "contract": r["contract"], "y": y,
                 "gain": int(vs == y) - int(vf == y),
                 "log_cc": math.log1p(r["cc"]), "log_loc": math.log1p(r["loc"]),
-                "is_trunc": int(len(r["full_code"]) > 20000),
+                "is_trunc": int(r.get("full_chars", len(r.get("full_code", ""))) > 20000),
             })
 df_all = pd.DataFrame(rows)
 df_all["c_log_cc"] = df_all["log_cc"] - df_all["log_cc"].mean()

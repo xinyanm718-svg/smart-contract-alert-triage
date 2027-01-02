@@ -165,7 +165,7 @@ for m in M7:
                 "gain": int(verdicts[m]["slice"][0][i][0] == y) - int(verdicts[m]["full"][0][i][0] == y),
                 "log_cc": math.log1p(items[i]["cc"]),
                 "log_loc": math.log1p(items[i]["loc"]),
-                "is_trunc": float(len(items[i]["full_code"]) > 20000),
+                "is_trunc": float(items[i].get("full_chars", len(items[i].get("full_code", ""))) > 20000),
             })
 df = pd.DataFrame(rows)
 df["c_log_cc"] = df["log_cc"] - df["log_cc"].mean()

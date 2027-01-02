@@ -223,10 +223,10 @@ out["t3_cg"] = t3_cg
 # =========================================================================
 print("\n=== 2. COMPLETE 2x2 UNTRUNCATED LOC x CC QUADRANTS (ALL 7 MODELS) ===")
 quads = {
-    "short_low_cc":  [i for i in cal_ids if items[i]["loc"] <= 165 and items[i]["cc"] <= 32 and len(items[i]["full_code"]) <= 20000],
-    "long_low_cc":   [i for i in cal_ids if items[i]["loc"] > 165 and items[i]["cc"] <= 32 and len(items[i]["full_code"]) <= 20000],
-    "short_high_cc": [i for i in cal_ids if items[i]["loc"] <= 165 and items[i]["cc"] > 32 and len(items[i]["full_code"]) <= 20000],
-    "long_high_cc":  [i for i in cal_ids if items[i]["loc"] > 165 and items[i]["cc"] > 32 and len(items[i]["full_code"]) <= 20000],
+    "short_low_cc":  [i for i in cal_ids if items[i]["loc"] <= 165 and items[i]["cc"] <= 32 and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000],
+    "long_low_cc":   [i for i in cal_ids if items[i]["loc"] > 165 and items[i]["cc"] <= 32 and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000],
+    "short_high_cc": [i for i in cal_ids if items[i]["loc"] <= 165 and items[i]["cc"] > 32 and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000],
+    "long_high_cc":  [i for i in cal_ids if items[i]["loc"] > 165 and items[i]["cc"] > 32 and items[i].get("full_chars", len(items[i].get("full_code", ""))) <= 20000],
 }
 out["quads_7m"] = {}
 for qn, qids in quads.items():
